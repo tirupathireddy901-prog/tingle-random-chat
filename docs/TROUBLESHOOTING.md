@@ -1,0 +1,12 @@
+# Troubleshooting
+- **"Cannot connect" / error screen:** check `web/config.js` WS_URL (must be `wss://` in production) and `https://<worker>/health` returns `ok`.
+- **403 Forbidden origin:** add your exact site origin (e.g. `https://yoursite.netlify.app`, no trailing slash) to `ALLOWED_ORIGINS`, redeploy the Worker.
+- **Camera/mic denied:** site settings (lock icon) → allow, then Try again. HTTPS is required except on localhost.
+- **Video stays black / "Media failed":** symmetric NAT or strict Wi-Fi blocks peer-to-peer. Add a TURN server to `ICE` in `config.js` (e.g. a free-tier provider); STUN alone is not enough.
+- **Never matches:** both users must pick the same mode (text/audio/video). Different interests match after about 6 seconds. If you are alone online nothing can match.
+- **Google button missing / "origin not allowed":** add your exact site URL to *Authorized JavaScript origins* in Google Cloud and check `GOOGLE_CLIENT_ID` in `web/config.js`.
+- **Worker says Misconfigured:** `GOOGLE_CLIENT_ID` missing (or set `REQUIRE_LOGIN=0` for testing).
+- **Admin says Unauthorized / cannot reach server:** run `./setup.sh admin-token`; check the Worker URL and that your admin site is in `ADMIN_ORIGINS`.
+- **Flash button does nothing:** torch works only on the rear camera of supported Android phones; tap Flip first.
+- **wrangler fails on Termux:** workerd may not support Android. Run `npm install` and `wrangler deploy` from a PC, or a cloud shell, then use the deployed URL.
+- **Durable Objects error on deploy:** needs a Cloudflare account with Durable Objects (SQLite) available; check current plan limits.

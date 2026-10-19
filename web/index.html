@@ -1,0 +1,171 @@
+<!doctype html><html lang="en" data-theme="violet"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0c16"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<title>Tingle - talk to strangers</title>
+<style>
+:root{--bg:#0a0c16;--s:#141829;--s2:#1d2340;--line:#ffffff14;--v:#8b5cf6;--c:#22d3ee;--t:#f1f3ff;--m:#9aa1bf;--fs:16px;--r:18px}
+[data-theme=ocean]{--v:#0ea5e9;--c:#34d399}[data-theme=ember]{--v:#f97316;--c:#facc15}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--t);font:var(--fs)/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(620px 420px at 8% -6%,color-mix(in srgb,var(--v) 38%,transparent),transparent),radial-gradient(520px 380px at 98% 8%,color-mix(in srgb,var(--c) 24%,transparent),transparent)}
+body.chatting{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}body.chatting textarea{-webkit-user-select:text;user-select:text}
+h1,h2{margin:0;letter-spacing:-.02em}h2{font-size:21px}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:10px 14px;background:#0a0c16d9;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-size:25px;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--v),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}.sp{flex:1}
+header button,header summary{background:var(--s2);color:var(--t);border:1px solid var(--line);border-radius:12px;padding:0 14px;min-height:42px;font-size:15px;cursor:pointer;list-style:none;display:inline-flex;align-items:center}
+.menu{position:relative}.menu summary::-webkit-details-marker{display:none}
+.pop{position:absolute;right:0;top:50px;min-width:210px;background:var(--s);border:1px solid var(--line);border-radius:16px;padding:6px;display:grid;gap:2px;box-shadow:0 20px 50px #000a}
+.pop>*{background:none!important;border:0!important;text-align:left;border-radius:10px!important;padding:10px 12px!important;color:var(--t);font-size:15px;text-decoration:none;min-height:42px;display:block!important}.pop>*:hover{background:var(--s2)!important}
+.wrap{display:grid;gap:14px;max-width:620px;margin:0 auto;padding:16px 14px 20px}
+.hero{text-align:center;padding:14px 0 2px;display:grid;gap:10px;justify-items:center}
+.hero h1{font-size:clamp(32px,8vw,46px);line-height:1.05;font-weight:800}.hero h1 span{background:linear-gradient(90deg,var(--v),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:var(--m);max-width:440px}
+.pill{display:inline-flex;gap:8px;align-items:center;background:var(--s);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px}
+.dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px #34d39933}
+.panel,.card{background:var(--s);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:12px}
+.card{max-width:520px;margin:28px auto;width:calc(100% - 28px);text-align:center;justify-items:center}
+.lab{font-weight:650;font-size:15px}.small{color:var(--m);font-size:13px}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+input,textarea,select{background:#0a0c16;color:var(--t);border:1px solid #ffffff1f;border-radius:14px;padding:13px 14px;font:inherit;width:100%}
+label.l{display:grid;gap:5px;font-size:14px;color:var(--m)}
+input::placeholder,textarea::placeholder{color:#6b7194}
+button{background:var(--v);color:#fff;border:0;border-radius:14px;padding:12px 16px;font:inherit;font-weight:600;min-height:46px;cursor:pointer}
+button.alt{background:var(--s2);border:1px solid var(--line);font-weight:500}button.danger{background:#e11d48}button:disabled{opacity:.5;cursor:not-allowed}
+.go{background:linear-gradient(90deg,var(--v),var(--c));color:#06101a;font-weight:800;font-size:18px;min-height:56px;box-shadow:0 12px 32px -12px var(--v)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:var(--s2);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px;min-height:0;font-weight:500;color:var(--t)}.chip.on{background:var(--v);border-color:transparent}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.seg label{display:grid;gap:1px;justify-items:center;padding:14px 6px;border-radius:16px;background:var(--s2);border:1px solid var(--line);cursor:pointer;text-align:center}
+.seg .ic{font-size:26px}.seg b{font-size:15px}.seg small{color:var(--m);font-size:12px}.seg input{position:absolute;opacity:0;width:0}
+.seg label:has(input:checked){background:linear-gradient(135deg,var(--v),color-mix(in srgb,var(--v) 45%,var(--c)));border-color:transparent;box-shadow:0 10px 26px -10px var(--v)}.seg label:has(input:checked) small{color:#ffffffd0}.seg label:has(input:focus-visible){outline:3px solid var(--c)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--m)}.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--v)}
+.legal{text-align:center}.legal a,.foot a{color:var(--c)}
+.me{display:flex;align-items:center;gap:10px;justify-content:space-between}.me b{font-weight:650}
+#gbtn{display:flex;justify-content:center;min-height:44px}
+.pulse{width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--v),var(--c),var(--v));box-shadow:0 0 50px -8px var(--v)}
+@media (prefers-reduced-motion:no-preference){.pulse{animation:pl 1.5s ease-in-out infinite}button{transition:transform .1s}button:active{transform:scale(.97)}@keyframes pl{50%{transform:scale(1.15);opacity:.65}}}
+.foot{max-width:620px;margin:0 auto;padding:6px 14px 28px;text-align:center;color:var(--m);font-size:13px;display:grid;gap:6px;border-top:1px solid var(--line)}
+.foot b{color:var(--t)}
+/* ---- chat ---- */
+#chat{display:none;flex-direction:column;height:calc(100dvh - 63px);max-width:1000px;margin:0 auto;position:relative}
+#status{display:flex;gap:8px;padding:8px 12px 4px;flex-wrap:wrap}#status span{background:var(--s);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:12px;color:var(--m)}#conn{color:#34d399!important}
+#stage{display:none;position:relative;margin:4px 12px;border-radius:26px;overflow:hidden;background:#000;height:52dvh;min-height:250px;border:1px solid var(--line);flex:none;isolation:isolate}
+#remote{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#05060c;transition:filter .3s}
+#remote.hide{filter:blur(34px) brightness(.55)}
+#reveal{position:absolute;inset:0;z-index:2;display:none;place-items:center;background:none;border:0;color:#fff;font-weight:700;text-shadow:0 2px 8px #000}
+#reveal.on{display:grid}
+#local{position:absolute;right:12px;top:12px;width:28%;max-width:140px;aspect-ratio:3/4;object-fit:cover;border-radius:18px;border:2px solid #ffffff55;background:#111;transform:scaleX(-1);z-index:3;box-shadow:0 10px 30px #000a}#local.rear{transform:none}
+#stage .shade{position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(transparent,#000c);pointer-events:none;z-index:1}
+#aud{position:absolute;inset:0;display:none;place-items:center;text-align:center;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--v) 35%,#0a0c16),#0a0c16 70%)}
+#stage.audio #aud{display:grid}#stage.audio #remote,#stage.audio #local{display:none}
+.ring{width:110px;height:110px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-size:46px;background:linear-gradient(135deg,var(--v),var(--c));box-shadow:0 0 0 12px #ffffff10,0 0 0 26px #ffffff08}
+/* premium call buttons */
+#dock{display:grid;gap:12px;justify-items:center;z-index:5}
+#stage #dock{position:absolute;left:0;right:0;bottom:14px}
+#dock.flat{padding:4px 12px 2px}
+.r1,.r2{display:flex;gap:12px;justify-content:center;align-items:center;width:100%}
+.cb{position:relative;width:54px;height:54px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#ffffff2e,#ffffff0d);border:1px solid #ffffff38;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 #ffffff55,0 12px 26px -10px #000}
+.cb svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cb .slash{display:none}.cb.off{background:#fff;color:#12141f;border-color:#fff}.cb.off .slash{display:block}
+.cb.lit{background:linear-gradient(145deg,#fde047,#f59e0b);color:#1c1300;border-color:#fde68a;box-shadow:0 0 26px -2px #fbbf24}
+.cb.end{width:60px;height:60px;background:linear-gradient(145deg,#ff5d7d,#e11d48);border-color:#ffa3b5;box-shadow:inset 0 1px 0 #ffffff66,0 14px 30px -8px #e11d48}.cb.end svg{transform:rotate(135deg)}
+.cb.flag{background:linear-gradient(145deg,#ffffff22,#ffffff08)}
+.cb.skip{flex:1;max-width:210px;width:auto;height:60px;border-radius:99px;display:flex;gap:8px;justify-content:center;align-items:center;font-weight:800;font-size:17px;color:#06101a;background:linear-gradient(90deg,var(--v),var(--c));border-color:#ffffff66;box-shadow:inset 0 1px 0 #fff9,0 14px 30px -8px var(--v)}.cb.skip svg{width:22px;height:22px}
+.cb:disabled{opacity:.4}
+.hidden{display:none!important}
+#msgs{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-height:80px}
+.m{max-width:80%;padding:9px 13px;border-radius:18px 18px 18px 6px;background:var(--s2);border:1px solid var(--line);word-break:break-word}
+.m.me{align-self:flex-end;border-radius:18px 18px 6px 18px;background:linear-gradient(135deg,var(--v),color-mix(in srgb,var(--v) 55%,var(--c)));border-color:transparent}
+.m.sys{align-self:center;background:none;border:0;color:var(--m);font-size:13px;text-align:center;max-width:92%}
+.m b{font-size:11px;opacity:.75;display:block;text-transform:uppercase;letter-spacing:.05em}.m small{display:block;opacity:.65;font-size:11px;margin-top:2px}.m.bad{outline:2px solid #e11d48}
+#typing{height:18px;padding:0 14px;font-size:12px;color:var(--m)}
+#form{display:flex;gap:8px;padding:6px 12px 10px}#form textarea{resize:none;height:50px;border-radius:25px;padding:14px 18px}#form button{border-radius:25px;padding:0 22px}
+#shield{position:fixed;inset:0;z-index:200;background:#05060c;display:none;place-items:center;text-align:center;padding:30px;color:var(--m)}#shield.on{display:grid}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#000e;border:1px solid var(--line);padding:11px 18px;border-radius:14px;display:none;z-index:99;max-width:90vw;text-align:center;font-size:14px}
+dialog{background:var(--s);color:var(--t);border:1px solid #ffffff22;border-radius:22px;max-width:92vw;width:440px;padding:20px;box-shadow:0 30px 80px #000c}dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
+dialog h2{margin-bottom:10px}dialog form.act{display:flex;gap:8px;margin-top:14px}dialog form.act button{flex:1}dialog label.l{margin-top:10px}
+.sheet{display:grid;gap:8px}.sheet button{text-align:left;display:flex;gap:10px;align-items:center}
+.sec{display:none}#entry{display:grid}
+@media print{body{display:none!important}}
+@media (max-width:600px){.m{max-width:88%}}
+</style></head><body>
+<header><span class="logo">Tingle</span><span class="sp"></span>
+ <button id="nSet" aria-label="Settings">⚙ Settings</button>
+ <details class="menu"><summary aria-label="Menu">☰ Menu</summary><div class="pop"><button id="nHome">🏠 Home</button><button id="nInst">⬇ Install app</button><button id="nShare">↗ Share Tingle</button><a href="legal.html#safety">🛡 Safety tips</a><a href="legal.html#terms">📄 Terms</a><a href="legal.html#privacy">🔒 Privacy</a><a href="#contact" id="nContact">✉ Contact us</a><button id="nOut" class="hidden">⎋ Sign out</button></div></details></header>
+
+<main id="entry" class="wrap sec">
+ <div class="hero"><span class="pill"><i class="dot"></i><span id="online">Connecting…</span></span>
+  <h1>Talk to <span>strangers</span></h1><p>Instant random chat by text, voice or video. Nothing is recorded or saved. Strangers never see your name or email.</p></div>
+ <div class="panel" id="auth"><div class="lab">Sign in to continue</div><div id="gbtn"></div><p class="small" style="margin:0;text-align:center">Free Google Sign-In keeps the community safe: bans apply to the Google account. Your email is never shown to other users.</p></div>
+ <div class="panel hidden" id="me"><div class="me"><span><span class="small">Signed in as</span><br><b id="meMail"></b></span><button id="out" class="alt">Sign out</button></div></div>
+ <div class="panel"><div class="lab">How do you want to chat?</div>
+  <div class="seg" role="radiogroup" aria-label="Chat mode">
+   <label><input type="radio" name="mode" value="text" checked><span class="ic">💬</span><b>Text</b><small>Just chat</small></label>
+   <label><input type="radio" name="mode" value="audio"><span class="ic">🎙️</span><b>Audio</b><small>Voice call</small></label>
+   <label><input type="radio" name="mode" value="video"><span class="ic">🎥</span><b>Video</b><small>Face to face</small></label></div></div>
+ <div class="panel"><div class="lab">Interests <span class="small">(optional, up to 5)</span></div>
+  <div id="sel" class="chips" aria-live="polite"></div>
+  <input id="tag" placeholder="Add an interest, e.g. music, then press Enter" maxlength="25" list="cat" aria-label="Add interest"><datalist id="cat"></datalist>
+  <div id="tabs" class="chips"></div><div id="sug" class="chips"></div>
+  <div class="row"><button id="favSave" class="alt">★ Save favorites</button><button id="favLoad" class="alt">Load favorites</button></div>
+  <p class="small" style="margin:0">We look for people with the same interests first. If nobody matches, we connect you with someone else after a few seconds.</p></div>
+ <label class="chk"><input type="checkbox" id="age"><span>I am 18 or older and accept the <a href="legal.html#terms" style="color:var(--c)">Terms</a>, <a href="legal.html#privacy" style="color:var(--c)">Privacy</a> and <a href="legal.html#guidelines" style="color:var(--c)">Community guidelines</a>.</span></label>
+ <button id="start" class="go hidden">Start chatting →</button>
+ <p class="small legal">Never share personal details with strangers. Use Next, Report or Block any time.</p>
+</main>
+<footer class="foot" id="contact"><b>Contact us</b><span>Help, feedback, ban appeals or safety reports:</span><a id="mail" href="#">email</a><span><a href="legal.html#terms">Terms</a> · <a href="legal.html#privacy">Privacy</a> · <a href="legal.html#safety">Safety</a></span></footer>
+
+<section id="searching" class="card sec"><div class="pulse"></div><h2>Looking for someone…</h2><p id="swait" class="small"></p><button id="cancel" class="alt">Cancel search</button></section>
+<section id="denied" class="card sec"><div style="font-size:42px">🚫</div><h2>Camera or microphone blocked</h2><p id="dmsg"></p><p class="small">Allow access in your browser's site settings (lock icon in the address bar), then try again. Or switch to text only.</p><div class="row" style="width:100%"><button id="dRetry">Try again</button><button id="dText" class="alt">Use text only</button></div></section>
+<section id="err" class="card sec"><div style="font-size:42px">📡</div><h2>Connection problem</h2><p id="emsg"></p><div class="row" style="width:100%"><button id="eRe">Reconnect</button><button id="eHome" class="alt">Back to start</button></div></section>
+<section id="banned" class="card sec"><div style="font-size:42px">⛔</div><h2>Account suspended</h2><p>This Google account is suspended while our team reviews it. If you think this is a mistake, email us and include your Google address.</p><a id="mail2" href="#" style="color:var(--c)"></a></section>
+
+<section id="chat">
+ <div id="status"><span id="conn">Connected</span><span id="dur">00:00</span><span id="q">-</span></div>
+ <div id="stage">
+  <video id="remote" autoplay playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" aria-label="Stranger video"></video>
+  <div id="aud"><div><div class="ring">🎙️</div><h2>Audio call</h2><p class="small">Your microphone is on while the call is active.</p></div></div>
+  <button id="reveal">Tap to show stranger's video</button>
+  <video id="local" autoplay playsinline muted disablepictureinpicture aria-label="Your preview"></video>
+  <div class="shade"></div>
+  <div id="dock">
+   <div class="r1" id="r1">
+    <button class="cb" id="mic" aria-label="Microphone"><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/><line class="slash" x1="3" y1="3" x2="21" y2="21"/></svg></button>
+    <button class="cb" id="cam" aria-label="Camera"><svg viewBox="0 0 24 24"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/><line class="slash" x1="3" y1="3" x2="21" y2="21"/></svg></button>
+    <button class="cb" id="flip" aria-label="Flip camera"><svg viewBox="0 0 24 24"><path d="M11 19H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/><path d="M13 5h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5"/><circle cx="12" cy="12" r="3"/><path d="m18 22-3-3 3-3"/><path d="m6 2 3 3-3 3"/></svg></button>
+    <button class="cb" id="flash" aria-label="Flash"><svg viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.8-1.6l9.9-10.2a.5.5 0 0 1 .9.5L13 9a1 1 0 0 0 1 1h6a1 1 0 0 1 .8 1.6l-9.9 10.2a.5.5 0 0 1-.9-.5L11 15a1 1 0 0 0-1-1z"/></svg></button>
+    <button class="cb" id="more" aria-label="More"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></button>
+   </div>
+   <div class="r2">
+    <button class="cb flag" id="report" aria-label="Report"><svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg></button>
+    <button class="cb skip" id="skip" aria-label="Next stranger"><svg viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>Next</button>
+    <button class="cb end" id="end" aria-label="End chat"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></button>
+   </div>
+  </div>
+ </div>
+ <div id="msgs" role="log" aria-live="polite"></div><div id="typing" aria-live="polite"></div>
+ <div id="form"><textarea id="txt" placeholder="Type a message…" maxlength="500" aria-label="Message"></textarea><button id="send">Send</button></div>
+</section>
+<div id="shield"><div><div style="font-size:40px">🔒</div><p>Hidden for privacy.<br>Return to this tab to continue.</p></div></div>
+<div id="toast" role="status"></div>
+
+<dialog id="dSet"><h2>Settings</h2>
+ <label class="l">Chat theme<select id="sTheme"><option value="violet">Violet</option><option value="ocean">Ocean</option><option value="ember">Ember</option></select></label>
+ <label class="l">Font size<input id="sFs" type="range" min="14" max="22"></label>
+ <label class="l">Preferred language (added as an interest)<select id="sLang"><option value="">None</option><option>English</option><option>Telugu</option><option>Hindi</option><option>Tamil</option><option>Kannada</option></select></label>
+ <label class="l">Microphone<select id="sMic"></select></label><label class="l">Camera<select id="sCam"></select></label>
+ <label class="chk" style="margin-top:10px"><input type="checkbox" id="sBlur"><span>Blur stranger's video until I tap to show it (recommended)</span></label>
+ <label class="chk" style="margin-top:10px"><input type="checkbox" id="sSound"><span>Sound notifications</span></label>
+ <label class="chk hidden" id="relayRow" style="margin-top:10px"><input type="checkbox" id="sRelay"><span>Hide my IP address (routes calls through a relay, can be slightly slower)</span></label>
+ <p class="small">Shortcuts in chat: Alt+N next, Alt+M mic, Alt+V camera, Alt+E end, Alt+X panic exit. Video aims for 1080p and adapts to your network automatically.</p>
+ <form method="dialog" class="act"><button class="alt" value="x">Close</button></form></dialog>
+<dialog id="dMore"><h2>More</h2><div class="sheet">
+ <button class="alt" id="mSpk">🔊 Mute stranger's audio</button><button class="alt" id="mFs">⛶ Fullscreen</button><button class="alt" id="mClr">🧹 Clear chat on my screen</button>
+ <button class="alt" id="mSet">⚙ Settings</button><button class="alt" id="mBlock">🚫 Block this user</button><button class="danger" id="mPanic">⚡ Panic exit (leave &amp; clear everything)</button></div>
+ <form method="dialog" class="act"><button class="alt" value="x">Close</button></form></dialog>
+<dialog id="dRep"><h2>Report this user</h2><p class="small">You will leave this chat and won't be matched with them again. The last few messages are attached so our team can review the report, and kept for at most 30 days.</p>
+ <label class="l">Reason<select id="rReason"><option value="harassment">Harassment or abuse</option><option value="sexual">Sexual content</option><option value="underage">Appears underage</option><option value="spam">Spam or scams</option><option value="other">Other</option></select></label>
+ <form method="dialog" class="act"><button class="alt" value="cancel">Cancel</button><button class="danger" value="ok">Report</button></form></dialog>
+<dialog id="dAsk"><p id="aMsg"></p><form method="dialog" class="act"><button class="alt" value="cancel">Cancel</button><button id="aOk" value="ok">OK</button></form></dialog>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>

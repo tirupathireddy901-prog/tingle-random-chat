@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0a0c16"><title>Tingle Admin</title>
+<style>
+:root{--bg:#0a0c16;--s:#141829;--s2:#1d2340;--line:#ffffff14;--v:#8b5cf6;--c:#22d3ee;--t:#f1f3ff;--m:#9aa1bf;--ok:#34d399;--bad:#f43f5e;--warn:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100dvh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 400px at 5% -5%,#8b5cf633,transparent),radial-gradient(500px 360px at 100% 0,#22d3ee1f,transparent)}
+header{position:sticky;top:0;z-index:10;display:flex;gap:10px;align-items:center;padding:10px 14px;background:#0a0c16e6;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:20px;background:linear-gradient(90deg,var(--v),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}.sp{flex:1}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+button{background:var(--v);color:#fff;border:0;border-radius:12px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer}
+button.alt{background:var(--s2);border:1px solid var(--line);font-weight:500}button.bad{background:var(--bad)}button.ok{background:#059669}button.sm{padding:6px 10px;font-size:13px;border-radius:10px}
+nav button{flex:none;background:var(--s);border:1px solid var(--line);color:var(--m);font-weight:600}nav button.on{background:linear-gradient(90deg,var(--v),#6366f1);color:#fff;border-color:transparent}
+nav i{font-style:normal;background:var(--bad);color:#fff;border-radius:99px;padding:0 7px;margin-left:6px;font-size:12px}
+main{max-width:1100px;margin:0 auto;padding:4px 14px 40px;display:grid;gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--s);border:1px solid var(--line);border-radius:16px;padding:14px}.stat b{display:block;font-size:28px;letter-spacing:-.02em}.stat span{color:var(--m);font-size:13px}
+.panel{background:var(--s);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px}
+h2{margin:0;font-size:17px}h3{margin:0;font-size:15px;color:var(--m)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.bar{display:grid;grid-template-columns:110px 1fr 40px;gap:8px;align-items:center;font-size:14px}.bar div{height:9px;border-radius:9px;background:var(--s2);overflow:hidden}.bar div i{display:block;height:100%;background:linear-gradient(90deg,var(--v),var(--c))}
+.item{border:1px solid var(--line);background:#ffffff06;border-radius:14px;padding:12px;display:grid;gap:8px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border-radius:99px;padding:2px 10px;font-size:12px;background:var(--s2);border:1px solid var(--line)}.chip.pending{background:#78350f;color:#fde68a}.chip.confirmed,.chip.bad{background:#7f1d1d;color:#fecaca}.chip.ok{background:#064e3b;color:#a7f3d0}
+.m{color:var(--m);font-size:13px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--m);font-weight:500;font-size:12px}.scroll{overflow-x:auto}
+input{background:#0a0c16;color:var(--t);border:1px solid #ffffff22;border-radius:12px;padding:11px 12px;font:inherit;width:100%}
+details summary{cursor:pointer;color:var(--c);font-size:13px}.ev{font-size:13px;display:grid;gap:3px;margin-top:6px}.ev .a{color:var(--c)}.ev .b{color:#fda4af}.ev .x{background:#7f1d1d55;border-radius:6px;padding:0 4px}
+.login{max-width:420px;margin:12vh auto;display:grid;gap:12px}.err{color:#fecaca;min-height:20px;font-size:14px}.hide{display:none!important}
+</style></head><body>
+<div id="login" class="panel login" style="margin-top:12vh"><h2 class="logo" style="font-size:26px">Tingle Admin</h2>
+ <label class="m">Server URL (your Worker, https://…workers.dev)<input id="url" placeholder="https://tingle-signaling.yourname.workers.dev" autocomplete="off"></label>
+ <label class="m">Admin token<input id="tok" type="password" placeholder="the ADMIN_TOKEN secret" autocomplete="current-password"></label>
+ <button id="go">Sign in</button><div class="err" id="lerr"></div><div class="m">Kept in this browser tab only. Never share this page's link or token.</div></div>
+<div id="app" class="hide">
+<header><span class="logo">Tingle Admin</span><span class="sp"></span><span class="m" id="stamp"></span><button class="alt sm" id="out">Sign out</button></header>
+<nav id="nav"></nav><main id="view"></main></div>
+<script src="admin.js"></script></body></html>

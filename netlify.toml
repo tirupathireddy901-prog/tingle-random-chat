@@ -1,0 +1,3 @@
+# Security headers (CSP etc.) are generated into web/_headers by scripts/configure.mjs.
+[build]
+  publish = "web"

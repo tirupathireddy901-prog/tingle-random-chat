@@ -1,0 +1,1 @@
+(function(){var m=(window.TINGLE&&window.TINGLE.CONTACT_EMAIL)||'';document.querySelectorAll('.cm').forEach(function(a){if(m){a.href='mailto:'+m;a.textContent=m}else a.textContent='(contact email not configured)'})})();

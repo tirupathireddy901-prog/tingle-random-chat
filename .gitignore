@@ -1,0 +1,32 @@
+node_modules/
+.env
+.wrangler/
+.netlify/
+*.zip
+.dev.vars
+
+# Local backup copies; do not publish these with the project
+*.bak
+*.bak2
+*.secure-backup
+*.before-storage
+
+# Local credentials and development configuration
+.env
+.env.local
+.dev.vars
+
+# Local backup copies
+*.bak
+*.bak2
+*.secure-backup
+*.before-storage
+
+# Local credentials and development files
+.env
+.env.*
+!.env.example
+.dev.vars
+.wrangler/
+.netlify/
+node_modules/

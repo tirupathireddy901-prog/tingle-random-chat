@@ -1,0 +1,17 @@
+{
+  "name": "tingle-random-chat",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "dev:web": "python3 -m http.server 8080 -d web",
+    "dev:worker": "wrangler dev",
+    "deploy:worker": "wrangler deploy",
+    "deploy:web": "netlify deploy --dir=web --prod",
+    "deploy:admin": "netlify deploy --dir=admin --prod",
+    "zip": "python3 scripts/zip.py"
+  },
+  "devDependencies": { "wrangler": "3.114.0", "netlify-cli": "17.38.1" }
+}

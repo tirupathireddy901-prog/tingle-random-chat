@@ -50,10 +50,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 #chat{display:none;flex-direction:column;height:calc(100dvh - 63px);max-width:1000px;margin:0 auto;position:relative}
 #status{display:flex;gap:8px;padding:8px 12px 4px;flex-wrap:wrap}#status span{background:var(--s);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:12px;color:var(--m)}#conn{color:#34d399!important}
 #stage{display:none;position:relative;margin:4px 12px;border-radius:26px;overflow:hidden;background:#000;height:52dvh;min-height:250px;border:1px solid var(--line);flex:none;isolation:isolate}
-#remote{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#05060c;transition:filter .3s}
-#remote.hide{filter:blur(34px) brightness(.55)}
-#reveal{position:absolute;inset:0;z-index:2;display:none;place-items:center;background:none;border:0;color:#fff;font-weight:700;text-shadow:0 2px 8px #000}
-#reveal.on{display:grid}
+#remote{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#05060c}
 #local{position:absolute;right:12px;top:12px;width:28%;max-width:140px;aspect-ratio:3/4;object-fit:cover;border-radius:18px;border:2px solid #ffffff55;background:#111;transform:scaleX(-1);z-index:3;box-shadow:0 10px 30px #000a}#local.rear{transform:none}
 #stage .shade{position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(transparent,#000c);pointer-events:none;z-index:1}
 #aud{position:absolute;inset:0;display:none;place-items:center;text-align:center;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--v) 35%,#0a0c16),#0a0c16 70%)}
@@ -72,6 +69,16 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .cb.flag{background:linear-gradient(145deg,#ffffff22,#ffffff08)}
 .cb.skip{flex:1;max-width:210px;width:auto;height:60px;border-radius:99px;display:flex;gap:8px;justify-content:center;align-items:center;font-weight:800;font-size:17px;color:#06101a;background:linear-gradient(90deg,var(--v),var(--c));border-color:#ffffff66;box-shadow:inset 0 1px 0 #fff9,0 14px 30px -8px var(--v)}.cb.skip svg{width:22px;height:22px}
 .cb:disabled{opacity:.4}
+/* full-screen video call */
+#stage.video{position:fixed;inset:0;z-index:30;margin:0;height:100dvh;min-height:0;border-radius:0;border:0}
+#stage.video #local{top:max(12px,env(safe-area-inset-top));right:12px;width:26%;max-width:130px}
+#stage.video #dock{bottom:max(14px,env(safe-area-inset-bottom))}
+#stage.video #dock{gap:8px}
+#stage.video .r1,#stage.video .r2{gap:8px}
+#stage.video .cb{width:40px;height:40px}
+#stage.video .cb svg{width:18px;height:18px}
+#stage.video .cb.end{width:44px;height:44px}
+#stage.video .cb.skip{height:44px;max-width:150px;font-size:15px}#stage.video .cb.skip svg{width:17px;height:17px}
 .hidden{display:none!important}
 #msgs{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-height:80px}
 .m{max-width:80%;padding:9px 13px;border-radius:18px 18px 18px 6px;background:var(--s2);border:1px solid var(--line);word-break:break-word}
@@ -125,7 +132,6 @@ dialog h2{margin-bottom:10px}dialog form.act{display:flex;gap:8px;margin-top:14p
  <div id="stage">
   <video id="remote" autoplay playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" aria-label="Stranger video"></video>
   <div id="aud"><div><div class="ring">🎙️</div><h2>Audio call</h2><p class="small">Your microphone is on while the call is active.</p></div></div>
-  <button id="reveal">Tap to show stranger's video</button>
   <video id="local" autoplay playsinline muted disablepictureinpicture aria-label="Your preview"></video>
   <div class="shade"></div>
   <div id="dock">
@@ -154,7 +160,6 @@ dialog h2{margin-bottom:10px}dialog form.act{display:flex;gap:8px;margin-top:14p
  <label class="l">Font size<input id="sFs" type="range" min="14" max="22"></label>
  <label class="l">Preferred language (added as an interest)<select id="sLang"><option value="">None</option><option>English</option><option>Telugu</option><option>Hindi</option><option>Tamil</option><option>Kannada</option></select></label>
  <label class="l">Microphone<select id="sMic"></select></label><label class="l">Camera<select id="sCam"></select></label>
- <label class="chk" style="margin-top:10px"><input type="checkbox" id="sBlur"><span>Blur stranger's video until I tap to show it (recommended)</span></label>
  <label class="chk" style="margin-top:10px"><input type="checkbox" id="sSound"><span>Sound notifications</span></label>
  <label class="chk hidden" id="relayRow" style="margin-top:10px"><input type="checkbox" id="sRelay"><span>Hide my IP address (routes calls through a relay, can be slightly slower)</span></label>
  <p class="small">Shortcuts in chat: Alt+N next, Alt+M mic, Alt+V camera, Alt+E end, Alt+X panic exit. Video aims for 1080p and adapts to your network automatically.</p>

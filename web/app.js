@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id),C=window.TINGLE;
 const CATS={Languages:['Telugu','Hindi','English','Tamil','Kannada'],Fun:['Gaming','Music','Anime','Movies','Memes'],Life:['Friendship','Technology','Fitness','Travel','Food'],Learning:['Coding','Books','Startups','Science']};
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-const S=Object.assign({theme:'violet',fs:16,sound:false,lang:'',mode:'text',cam:'',mic:'',fav:[],facing:'user',blur:true,relay:false,age:false},LS.get('tingle',{}));
+const S=Object.assign({theme:'violet',fs:16,sound:false,lang:'',mode:'text',cam:'',mic:'',fav:[],facing:'user',relay:false,age:false},LS.get('tingle',{}));
 const save=()=>LS.set('tingle',S);
 let ws,pc,local,tags=[],mode='text',wantQueue=false,pending=[],tm,hb,tt,startAt=0,durT,typT=0,sentT=0,cat='Languages',actx,sentMsgs=new Map(),instEv,rtT,
     authed=false,loginReq=!!C.GOOGLE_CLIENT_ID,quiet=false,torch=false,spkMuted=false,shieldT;
@@ -92,7 +92,7 @@ async function onMsg(m){
   case 'signal:ice':if(pc){if(pc.remoteDescription)await pc.addIceCandidate(m.candidate).catch(NO);else pending.push(m.candidate)}break;
   case 'error':if(m.code==='auth_required'){wantQueue=false;show('entry');renderAuth()}toast(m.msg);break}}
 function layoutFor(){
- const call=mode!=='text',dock=$('dock');$('stage').style.display=call?'block':'none';$('stage').classList.toggle('audio',mode==='audio');
+ const call=mode!=='text',dock=$('dock');$('stage').style.display=call?'block':'none';$('stage').classList.toggle('audio',mode==='audio');$('stage').classList.toggle('video',mode==='video');
  if(call){$('stage').append(dock);dock.classList.remove('flat')}else{$('chat').insertBefore(dock,$('form'));dock.classList.add('flat')}
  $('r1').classList.toggle('hidden',!call);for(const id of ['cam','flip','flash'])$(id).classList.toggle('hidden',mode!=='video');
  $('local').classList.toggle('hidden',mode!=='video')}
@@ -115,19 +115,18 @@ async function tuneSenders(){if(!pc)return;for(const s of pc.getSenders()){if(s.
 async function startCall(initiator){
  pc=new RTCPeerConnection({iceServers:C.ICE,iceTransportPolicy:(S.relay&&HAS_TURN)?'relay':'all'});const mine=pc;
  local.getTracks().forEach(t=>pc.addTrack(t,local));
- pc.ontrack=e=>{const r=$('remote');r.srcObject=e.streams[0];if(e.track.kind==='video'&&S.blur&&mode==='video'){r.classList.add('hide');$('reveal').classList.add('on')}};
+ pc.ontrack=e=>{const r=$('remote');r.srcObject=e.streams[0];};
  pc.onicecandidate=e=>e.candidate&&send({t:'signal:ice',candidate:e.candidate});
  pc.onconnectionstatechange=async()=>{if(pc!==mine)return;const s=pc.connectionState;
   if(s==='connected'){$('conn').textContent='Connected';tuneSenders();clearInterval(rtT);rtT=setInterval(quality,3000);quality()}
   if(s==='disconnected'){$('conn').textContent='Reconnecting…';setTimeout(async()=>{if(pc===mine&&pc.connectionState!=='connected'&&initiator){try{const o=await pc.createOffer({iceRestart:true});await pc.setLocalDescription(o);send({t:'signal:offer',sdp:o.sdp})}catch{}}},4000)}
   if(s==='failed'){$('conn').textContent='Media failed';addMsg('Media connection failed. Strict networks need a TURN server. You can keep texting or press Next.','sys')}};
  if(initiator){const o=await pc.createOffer();await pc.setLocalDescription(o);send({t:'signal:offer',sdp:o.sdp})}}
-$('reveal').onclick=()=>{$('remote').classList.remove('hide');$('reveal').classList.remove('on')};
 const resLabel=h=>!h?'':h>=1000?'1080p':h>=700?'720p':h>=460?'480p':h>=300?'360p':h+'p';
 async function quality(){if(!pc)return;try{const st=await pc.getStats();let rtt=null,h=0,fps=0,lim='';
  st.forEach(r=>{if(r.type==='candidate-pair'&&r.nominated&&r.currentRoundTripTime!=null)rtt=r.currentRoundTripTime;if(r.type==='inbound-rtp'&&r.kind==='video'){h=r.frameHeight||h;fps=r.framesPerSecond||fps}if(r.type==='outbound-rtp'&&r.kind==='video'&&r.qualityLimitationReason&&r.qualityLimitationReason!=='none')lim=r.qualityLimitationReason});
  const net=rtt==null?'':rtt<.15?'good':rtt<.4?'fair':'poor';$('q').textContent=[resLabel(h),fps?Math.round(fps)+'fps':'',net&&'network '+net,lim&&'adapting'].filter(Boolean).join(' · ')||'quality: n/a'}catch{}}
-function cleanupCall(){if(pc){pc.ontrack=pc.onicecandidate=pc.onconnectionstatechange=null;pc.close();pc=null}pending=[];const r=$('remote');r.srcObject=null;r.classList.remove('hide');$('reveal').classList.remove('on');clearInterval(rtT)}
+function cleanupCall(){if(pc){pc.ontrack=pc.onicecandidate=pc.onconnectionstatechange=null;pc.close();pc=null}pending=[];const r=$('remote');r.srcObject=null;clearInterval(rtT)}
 function stopLocal(){if(local){local.getTracks().forEach(t=>t.stop());local=null}$('local').srcObject=null;torch=false;$('flash').classList.remove('lit')}
 const HD={width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30,max:30}};
 async function getMedia(){
@@ -198,12 +197,12 @@ document.addEventListener('keyup',e=>{if(e.key==='PrintScreen'&&inChat()){try{na
 document.addEventListener('keydown',e=>{if(inChat()&&((e.ctrlKey||e.metaKey)&&['p','s'].includes(e.key.toLowerCase())||(e.metaKey&&e.shiftKey&&['3','4','5'].includes(e.key)))){e.preventDefault();shield(true,2500);toast('Saving or printing is disabled in chats.')}});
 for(const ev of ['contextmenu','dragstart','copy','cut'])document.addEventListener(ev,e=>{if(inChat()&&e.target.id!=='txt')e.preventDefault()});
 /* ---------- settings / pwa / share ---------- */
-const openSet=()=>{$('sTheme').value=S.theme;$('sFs').value=S.fs;$('sLang').value=S.lang;$('sSound').checked=S.sound;$('sBlur').checked=S.blur;$('sRelay').checked=S.relay;fillDevices();$('dSet').showModal()};
+const openSet=()=>{$('sTheme').value=S.theme;$('sFs').value=S.fs;$('sLang').value=S.lang;$('sSound').checked=S.sound;$('sRelay').checked=S.relay;fillDevices();$('dSet').showModal()};
 $('nSet').onclick=openSet;$('mSet').onclick=()=>{$('dMore').close();openSet()};
 $('relayRow').classList.toggle('hidden',!HAS_TURN);
 $('sTheme').onchange=e=>{S.theme=e.target.value;applySettings();save()};$('sFs').oninput=e=>{S.fs=+e.target.value;applySettings();save()};
 $('sLang').onchange=e=>{S.lang=e.target.value;save()};$('sSound').onchange=e=>{S.sound=e.target.checked;save();beep()};
-$('sBlur').onchange=e=>{S.blur=e.target.checked;save()};$('sRelay').onchange=e=>{S.relay=e.target.checked;save();toast('Applies to your next call')};
+$('sRelay').onchange=e=>{S.relay=e.target.checked;save();toast('Applies to your next call')};
 $('sMic').onchange=e=>{S.mic=e.target.value;save();toast('Applies to your next chat')};$('sCam').onchange=e=>{S.cam=e.target.value;save();toast('Applies to your next chat')};
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e});
 $('nInst').onclick=async()=>{if(instEv){instEv.prompt();instEv=null}else await ask('To install: open this page in Chrome (Android) and choose menu ⋮ → "Add to Home screen" / "Install app". On iPhone use Share → "Add to Home Screen". Needs HTTPS.','Got it')};
